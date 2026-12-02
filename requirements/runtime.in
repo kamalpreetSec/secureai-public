@@ -1,0 +1,5 @@
+# Combined input for the initial shared runtime; per-service inputs remain explicit.
+-r app.in
+-r orchestrator.in
+-r rag.in
+-r tools.in

@@ -1,0 +1,8 @@
+# Direct runtime dependencies identified from source imports and the service runner.
+# Versions preserve the observed baseline; they are not vulnerability approvals.
+# This is a resolver input, not a transitive/hash-locked or installation-validated file.
+fastapi==0.143.2
+httpx==0.28.1
+PyJWT[crypto]==2.15.1
+pydantic==2.14.1
+uvicorn==0.54.0

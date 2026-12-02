@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "qwen3-ollama0.40.13-consumer-static-v1",
+  "status": "DRAFT",
+  "recorded_at": "2026-11-25T05:40:07.360755+00:00",
+  "model_id": "qwen3-1.7b-ollama",
+  "catalogue": {
+    "path": "/home/opc/secureai-release/config/model-inputs.json",
+    "sha256": "fa40bc2b69e195108ff0b3f81f4328d2433a70158b5f2c1a3b0a4c91e9667b8f"
+  },
+  "runtime": {
+    "name": "Ollama",
+    "version": "0.40.13",
+    "reference_host": "application-reference",
+    "binary": {
+      "path": "/usr/local/bin/ollama",
+      "size_bytes": 40650312,
+      "sha256": "81f230792fddb5202e2e8b13bdd8671da72e6a14f56f8c75e38fcab439ad2c5e"
+    },
+    "upstream": {
+      "repository": "https://github.com/ollama/ollama",
+      "tag": "v0.40.13",
+      "commit": "04088e7c9d41cba5d33bafbf788d87a465c79d5b",
+      "tag_resolution_url": "https://api.github.com/repos/ollama/ollama/git/ref/tags/v0.40.13"
+    }
+  },
+  "source_files": [
+    {
+      "path": "server/images.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/server/images.go",
+      "size_bytes": 55504,
+      "sha256": "31b4dbf86b9bfdd7786b0dcd9f6b01930470960ca1d289be90adf518a5a3356f",
+      "symbols": [
+        "modelFromManifest",
+        "generationDefaultsFromMetadata",
+        "shouldPreferChatTemplate",
+        "goTemplateEnvSet"
+      ]
+    },
+    {
+      "path": "server/routes.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/server/routes.go",
+      "size_bytes": 108914,
+      "sha256": "c72c7f751b4d70e18f2dc3a6100993737d8a5334206a59b64764d59265f9f708",
+      "symbols": [
+        "Server.modelOptionsWithEmbeddingBatchDefault",
+        "chatModeForModel",
+        "shouldUseGoTemplate",
+        "Server.ChatHandler"
+      ]
+    },
+    {
+      "path": "types/model/config.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/types/model/config.go",
+      "size_bytes": 1918,
+      "sha256": "865b939a1f51ceb06430468c14b67b31b1ee8ee27bfb1278fa7bb634589cb633",
+      "symbols": [
+        "ConfigV2"
+      ]
+    },
+    {
+      "path": "types/model/generation.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/types/model/generation.go",
+      "size_bytes": 4257,
+      "sha256": "2e71ffa86336871e7926dc96bdc2658eca848bf90d64a5496a295a4946de408d",
+      "symbols": [
+        "ParseGGUFGenerationDefaults",
+        "generationDefaultMappings"
+      ]
+    },
+    {
+      "path": "template/template.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/template/template.go",
+      "size_bytes": 15235,
+      "sha256": "2d4c711badec3832e2d92095c25dd4e1f893af26614c4cd604ae8319c83db1bc",
+      "symbols": [
+        "Parse",
+        "Template.Execute",
+        "funcs"
+      ]
+    },
+    {
+      "path": "api/types.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/api/types.go",
+      "size_bytes": 44623,
+      "sha256": "8e54520d34c312bb6adfccb652b0d1e18bb5c4cdb8ac2eb2eab0c065a508effa",
+      "symbols": [
+        "Options.FromMap",
+        "DefaultOptions"
+      ]
+    },
+    {
+      "path": "envconfig/config.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/envconfig/config.go",
+      "size_bytes": 16343,
+      "sha256": "0b0ea669b31cfe2b54313427257326a2b7a909bbc7bf8a671035efc446fb1895",
+      "symbols": [
+        "GoTemplate",
+        "BoolWithDefault",
+        "ContextLength"
+      ]
+    },
+    {
+      "path": "manifest/manifest.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/manifest/manifest.go",
+      "size_bytes": 46476,
+      "sha256": "2aa036f61cfffdff2f85fa3e0f29478c314c00c53aced8f9c6cb9103359f1bec",
+      "symbols": [
+        "Manifest"
+      ]
+    },
+    {
+      "path": "manifest/layer.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/manifest/layer.go",
+      "size_bytes": 4238,
+      "sha256": "fedf9d4f134cd0c0c02c323c6702fe95318500f0f1e24179ac85142c3072559b",
+      "symbols": [
+        "Layer",
+        "MediaTypeImageConfig"
+      ]
+    },
+    {
+      "path": "manifest/paths.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/manifest/paths.go",
+      "size_bytes": 10402,
+      "sha256": "ce16336074693e19fa8c75147c67b155b9be03542a5dd77500e8be42dba8ff04",
+      "symbols": [
+        "ValidateDigest",
+        "BlobsPath"
+      ]
+    },
+    {
+      "path": "go.mod",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/go.mod",
+      "size_bytes": 3943,
+      "sha256": "32c3cd993ece27ec115d0eb1c932dfc58831ad1022588d712d426f103720e027",
+      "symbols": [
+        "go 1.26.10"
+      ]
+    },
+    {
+      "path": "fs/gguf/gguf.go",
+      "url": "https://raw.githubusercontent.com/ollama/ollama/04088e7c9d41cba5d33bafbf788d87a465c79d5b/fs/gguf/gguf.go",
+      "size_bytes": 12396,
+      "sha256": "e943750b1217d32bb535dc7f1639afb7f820bea36da1ef69ae8cb68c2a1b7527",
+      "symbols": [
+        "open",
+        "File.readKeyValue",
+        "readString",
+        "readArray"
+      ]
+    }
+  ],
+  "environment": {
+    "source": "/proc/1658766/environ",
+    "variables": [
+      {
+        "variable": "OLLAMA_GO_TEMPLATE",
+        "value": null
+      },
+      {
+        "variable": "OLLAMA_CONTEXT_LENGTH",
+        "value": null
+      },
+      {
+        "variable": "OLLAMA_EXPERIMENT",
+        "value": null
+      }
+    ],
+    "recorded_at": "2026-11-25T05:17:41.472526+00:00"
+  },
+  "application_requests": {
+    "answer": {
+      "source_path": "/opt/secureai/orchestrator/main.py",
+      "source_sha256": "060e8bbabdf89eff7bf29df86ee5036569284d0df8adf6db3073eaee81f642f7",
+      "endpoint": "http://127.0.0.1:11434/api/chat",
+      "model": "qwen3:1.7b",
+      "stream": false,
+      "think": false,
+      "options": {
+        "temperature": 0,
+        "num_predict": 256
+      },
+      "response_format": "text"
+    },
+    "proposal": {
+      "source_path": "/opt/secureai/orchestrator/tool_proposal.py",
+      "source_sha256": "aaa38c57c9b50a2210813f9185e0cdf3f31fd4eb0187b54f986207c5f5bb008f",
+      "endpoint": "http://127.0.0.1:11434/api/chat",
+      "model": "qwen3:1.7b",
+      "stream": false,
+      "think": false,
+      "options": {
+        "temperature": 0,
+        "num_predict": 512
+      },
+      "response_format": "json_schema",
+      "format_schema_symbol": "PROPOSAL_SCHEMA"
+    }
+  },
+  "reviewed_behavior": [
+    {
+      "id": "manifest_loading",
+      "source_symbols": [
+        "server/images.go:modelFromManifest",
+        "manifest/manifest.go:Manifest",
+        "manifest/layer.go:Layer",
+        "manifest/paths.go:ValidateDigest"
+      ],
+      "finding": "Manifest config/layer descriptors identify local blobs. Model, template, parameters and license media types have different consumers. The future validator must enforce exact catalogue identities and the reviewed package closure, rather than fetch extra internal references."
+    },
+    {
+      "id": "legacy_config_fields",
+      "source_symbols": [
+        "types/model/config.go:ConfigV2",
+        "server/images.go:modelFromManifest"
+      ],
+      "finding": "The reviewed ConfigV2 decode has no architecture, os or rootfs fields. Those legacy image-style fields therefore do not choose the model/template blob in this loading path. This does not exempt their contents from strict package-profile checks or establish behavior of every other Ollama path."
+    },
+    {
+      "id": "model_metadata",
+      "source_symbols": [
+        "server/images.go:modelFromManifest",
+        "server/images.go:generationDefaultsFromMetadata",
+        "types/model/generation.go:ParseGGUFGenerationDefaults",
+        "fs/gguf/gguf.go:File.readKeyValue"
+      ],
+      "finding": "The model layer provides GGUF metadata including tokenizer.chat_template and model-authored generation defaults. The reviewed loader replaces its earlier config GenerationDefaults assignment with GGUF-derived defaults. The project validator bounds and checks declared metadata; tensor descriptors/data and runtime behavior remain outside that metadata check."
+    },
+    {
+      "id": "option_precedence",
+      "source_symbols": [
+        "api/types.go:DefaultOptions",
+        "api/types.go:Options.FromMap",
+        "server/routes.go:Server.modelOptionsWithEmbeddingBatchDefault"
+      ],
+      "finding": "The reviewed merge starts with runtime defaults, applies model GenerationDefaults, then model.Options from package parameters, then request options. Later supplied non-null values take precedence. Other scheduling adjustments exist; this contract does not assert a fixed effective context length."
+    },
+    {
+      "id": "template_selection",
+      "source_symbols": [
+        "server/images.go:shouldPreferChatTemplate",
+        "server/images.go:goTemplateEnvSet",
+        "server/routes.go:shouldUseGoTemplate",
+        "server/routes.go:chatModeForModel",
+        "envconfig/config.go:GoTemplate",
+        "envconfig/config.go:BoolWithDefault"
+      ],
+      "finding": "Selection considers explicit OLLAMA_GO_TEMPLATE, Go-template presence, GGUF chat-template capabilities, renderer/parser configuration and Harmony handling. When unset, capability/round-trip heuristics can prefer the GGUF template. Both template sources must be examined; the active path for the quarantined Qwen package remains to be validated."
+    },
+    {
+      "id": "go_template_interpretation",
+      "source_symbols": [
+        "template/template.go:Parse",
+        "template/template.go:Template.Execute",
+        "template/template.go:funcs"
+      ],
+      "finding": "Ollama uses Go text/template with missingkey=zero and registered functions, then supplies collated messages/tools and thinking-related values. Raw text substitution or checking a recognized template name alone is insufficient. Parser/render fixtures remain future implementation work."
+    },
+    {
+      "id": "application_overrides",
+      "source_symbols": [
+        "/opt/secureai/orchestrator/main.py:generate_llm_answer",
+        "/opt/secureai/orchestrator/tool_proposal.py:PROPOSAL_SCHEMA"
+      ],
+      "finding": "Both reviewed application requests use qwen3:1.7b, stream=false, think=false and temperature=0. Answers request num_predict=256. Proposals request num_predict=512 and the PROPOSAL_SCHEMA response format. These request observations are bound to the two source-file hashes."
+    }
+  ],
+  "limitations": [
+    "Upstream source identities and the observed installed binary are recorded separately; a reproducible-build or signed source-to-binary provenance link has not been established.",
+    "This DRAFT consumer contract supports named static package checks; native template parsing/selection/rendering and full intake approval remain separate work.",
+    "Source hashes cover selected consumer files, not every dependency or native backend. Candidate template selection, compatibility and runtime security evaluation remain separate checks."
+  ]
+}

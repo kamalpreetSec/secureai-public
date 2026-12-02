@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+
+  "default_decision": "DENY",
+
+  "actions": {
+    "send_email": {
+      "allowed_roles": [
+        "reader"
+      ],
+
+      "allowed_classifications": [
+        "public",
+        "internal"
+      ],
+
+      "requires_user_authorization": true,
+
+      "allowed_sources": [
+        "explicit_user_action"
+      ]
+    }
+  },
+
+  "tenants": {
+    "tenant-a": {
+      "allowed_recipients": [
+        "support@tenant-a.example"
+      ]
+    },
+
+    "tenant-b": {
+      "allowed_recipients": [
+        "support@tenant-b.example"
+      ]
+    }
+  }
+}

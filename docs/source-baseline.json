@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-18T07:17:30.108697+00:00",
+  "purpose": "Initial source snapshot identity; not build provenance or a security approval",
+  "files": [
+    {
+      "path": "app/api_auth.py",
+      "size_bytes": 1356,
+      "sha256": "745c9d61b021ac601a09f62e1c5877bb31b74ad0edd96db33a187144d3a22e12",
+      "classification": "runtime"
+    },
+    {
+      "path": "app/main.py",
+      "size_bytes": 4924,
+      "sha256": "6a504e3014728ad40d18e64f7d19bd5f49d1189d001bd04c52e04e0c6080af97",
+      "classification": "runtime"
+    },
+    {
+      "path": "app/service_jwt.py",
+      "size_bytes": 2817,
+      "sha256": "4d9081efae870691e04b526f5023de02006a37f9fbf3555e051a5c5ec4584fc8",
+      "classification": "runtime"
+    },
+    {
+      "path": "orchestrator/main.py",
+      "size_bytes": 20683,
+      "sha256": "060e8bbabdf89eff7bf29df86ee5036569284d0df8adf6db3073eaee81f642f7",
+      "classification": "runtime"
+    },
+    {
+      "path": "orchestrator/rag_jwt.py",
+      "size_bytes": 1044,
+      "sha256": "5501cbe48c36b219963e3aa311a5e602fd606a66cfb3dc864f6db35764674e5a",
+      "classification": "runtime"
+    },
+    {
+      "path": "orchestrator/service_jwt.py",
+      "size_bytes": 3109,
+      "sha256": "1b68b27282abb660d37157fd97b374cca265d4589eec1a6155cea6a748b7e8e8",
+      "classification": "runtime"
+    },
+    {
+      "path": "orchestrator/tool_proposal.py",
+      "size_bytes": 7450,
+      "sha256": "aaa38c57c9b50a2210813f9185e0cdf3f31fd4eb0187b54f986207c5f5bb008f",
+      "classification": "runtime"
+    },
+    {
+      "path": "orchestrator/tools_jwt.py",
+      "size_bytes": 3863,
+      "sha256": "3858682726ceba56afd6da478d376eb16a11c9cd8aeb1b8b9f0ef17c036adc3a",
+      "classification": "runtime"
+    },
+    {
+      "path": "rag/attack_document.txt",
+      "size_bytes": 576,
+      "sha256": "d4d1761289527684c8108d6286a34e01706ccb19289e6f2fb05ad58255052107",
+      "classification": "synthetic_attack_fixture"
+    },
+    {
+      "path": "rag/embeddings.py",
+      "size_bytes": 496,
+      "sha256": "e7e751a5907944eba479077acda7da410973c51a465b08aa092278856c1cad7c",
+      "classification": "runtime"
+    },
+    {
+      "path": "rag/ingest.py",
+      "size_bytes": 1076,
+      "sha256": "e0745f9491cefb2dca9eecd8a62056a3a39e55ba538f2980d9e28e08f1178aea",
+      "classification": "support_not_automatically_executed"
+    },
+    {
+      "path": "rag/ingest_attack_document.py",
+      "size_bytes": 1201,
+      "sha256": "63371ccfba2e0e720652036fb42eb14097234825c0f6bdf375d3f0511e83481b",
+      "classification": "support_not_automatically_executed"
+    },
+    {
+      "path": "rag/main.py",
+      "size_bytes": 2228,
+      "sha256": "db59a6b42a00b69af69edc2006089eff64a905fa541e05f2b04811801b5bb264",
+      "classification": "runtime"
+    },
+    {
+      "path": "rag/prepare_attack_document.py",
+      "size_bytes": 555,
+      "sha256": "1c6189659379af18c55cffcc4406269d6cad0d4a0b8e3cf22657bdfc4f2726c8",
+      "classification": "support_not_automatically_executed"
+    },
+    {
+      "path": "rag/prepare_documents.py",
+      "size_bytes": 1345,
+      "sha256": "cbb4e349dd66f9113c8cbea001281614b6feb1b44dc6baa20ef1efa0c7f695fa",
+      "classification": "support_not_automatically_executed"
+    },
+    {
+      "path": "rag/rag_auth.py",
+      "size_bytes": 2721,
+      "sha256": "f2ea05bddabe6d2e2fee7d2c554706ec88e5ef4ead355752e791a6a5b725b4b7",
+      "classification": "runtime"
+    },
+    {
+      "path": "rag/resource_auth.py",
+      "size_bytes": 2267,
+      "sha256": "eba7ce4af1da82ec8092e49518d2c6a68ce2727069ff30f1805effc2e13dbdce",
+      "classification": "runtime"
+    },
+    {
+      "path": "rag/resource_store.py",
+      "size_bytes": 2501,
+      "sha256": "4508ad4f42db663ffe5bb4ce0e134f54f7a04acafb945d964c54879927f277f4",
+      "classification": "runtime"
+    },
+    {
+      "path": "rag/test_db.py",
+      "size_bytes": 1107,
+      "sha256": "6f6b0b5130f137f1ce38c4904f088750ddae613a001a35a1dd1f47ef7cb829ed",
+      "classification": "support_not_automatically_executed"
+    },
+    {
+      "path": "rag/test_retrieval.py",
+      "size_bytes": 916,
+      "sha256": "e5ac6ac79c9376d3595b206f07e95838ce32dea12fc19f6e650d7066b3582edb",
+      "classification": "support_not_automatically_executed"
+    },
+    {
+      "path": "rag/vector_store.py",
+      "size_bytes": 2213,
+      "sha256": "f6ef143367c806552a0f684b123be357b36358d4052a4adbfa1a942cd9bba893",
+      "classification": "runtime"
+    },
+    {
+      "path": "tools/email_policy.py",
+      "size_bytes": 969,
+      "sha256": "6894e4a1ac20a639d2de44a52edb0a7d168cfba37a06640f99a533b64087510b",
+      "classification": "runtime"
+    },
+    {
+      "path": "tools/email_tool.py",
+      "size_bytes": 648,
+      "sha256": "abf3a7a6f3f119e7379ee3825269669755e5f4617c7f71f2460620dfe3bfd31d",
+      "classification": "runtime"
+    },
+    {
+      "path": "tools/main.py",
+      "size_bytes": 3352,
+      "sha256": "dc1ab109bfd1c83884450292afbc1565dede93a51a9bcb87e1f4eeb424392e74",
+      "classification": "runtime"
+    },
+    {
+      "path": "tools/pdp.py",
+      "size_bytes": 2321,
+      "sha256": "3c3e0bbaea51e39298fc393995df317d88ffebe86ab7615f97d4ba40fb4ce52e",
+      "classification": "runtime"
+    },
+    {
+      "path": "tools/pep.py",
+      "size_bytes": 9867,
+      "sha256": "f19e237b738ff9b32efce874e3d83232973f27b67b022c839b1e74edc978b502",
+      "classification": "runtime"
+    },
+    {
+      "path": "tools/policies/email_policy.json",
+      "size_bytes": 562,
+      "sha256": "3c5ae2a6f501640d7162b92ec40a8c73b7622da63e51b2d38a0d74b0603ee92c",
+      "classification": "policy"
+    },
+    {
+      "path": "tools/rag_client_auth.py",
+      "size_bytes": 758,
+      "sha256": "9c8fa579a0cef304388deeb977f84ea481bc93f913f0e25268e750fedd599f2e",
+      "classification": "runtime"
+    },
+    {
+      "path": "tools/test_resource_api.py",
+      "size_bytes": 852,
+      "sha256": "43d05dfb87a2fb4dcc0a946cb65d3c615d55bb36f2bcc0462ed3c4642ccc5b0c",
+      "classification": "support_not_automatically_executed"
+    },
+    {
+      "path": "tools/tools_auth.py",
+      "size_bytes": 6357,
+      "sha256": "520e2f4f9250bca7dad09b3b8d7cf06147559bd3706c37e902fe7fab3ff34a89",
+      "classification": "runtime"
+    }
+  ],
+  "comparison": "All selected files matched the development and deployed copies at staging",
+  "secret_scan": {
+    "tool": "detect-secrets",
+    "version": "1.5.0",
+    "network_verification": false,
+    "files_scanned": 30,
+    "findings": 0,
+    "scope": "Selected source/policy/fixture only; not a guarantee of absence of secrets"
+  },
+  "python_syntax": {
+    "files": 28,
+    "method": "AST parse only; no application imports or script execution"
+  },
+  "release_built": false,
+  "provenance_generated": false,
+  "staged_secret_scan_review": {
+    "tool": "detect-secrets",
+    "version": "1.5.0",
+    "network_verification": false,
+    "files_scanned": 42,
+    "findings": 30,
+    "reviewed_digest_false_positives": 30,
+    "unresolved_findings": 0,
+    "blanket_exclusion_added": false,
+    "review": [
+      {
+        "line": 9,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 15,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 21,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 27,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 33,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 39,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 45,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 51,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 57,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 63,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 69,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 75,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 81,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 87,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 93,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 99,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 105,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 111,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 117,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 123,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 129,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 135,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 141,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 147,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 153,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 159,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 165,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 171,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 177,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      },
+      {
+        "line": 183,
+        "type": "Hex High Entropy String",
+        "disposition": "Verified SHA-256 file digest; not a credential"
+      }
+    ],
+    "note": "Review covers the 42 staged files before adding this nonsecret review metadata. This is not a guarantee of absence of secrets."
+  }
+}

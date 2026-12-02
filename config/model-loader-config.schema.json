@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:secureai:schema:minilm-loader-config:1.0",
+  "title": "Static structure checks for the reviewed MiniLM loader profile",
+  "description": "Structure only; model-specific constraints remain in model-inputs.json and semantic checks enforce the reviewed loader contract. This does not validate tokenizer.json or execute any model/library loader.",
+  "$defs": {
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "idx": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[0-9]{1,2}$"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "idx",
+          "name",
+          "path",
+          "type"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "transformer_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "_name_or_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "architectures": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "minItems": 1,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "attention_probs_dropout_prob": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "gradient_checkpointing": {
+          "type": "boolean"
+        },
+        "hidden_act": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "hidden_dropout_prob": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "hidden_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "initializer_range": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "intermediate_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "layer_norm_eps": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "max_position_embeddings": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "model_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "num_attention_heads": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "num_hidden_layers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "pad_token_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "position_embedding_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "transformers_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "type_vocab_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "use_cache": {
+          "type": "boolean"
+        },
+        "vocab_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "architectures",
+        "model_type",
+        "hidden_size",
+        "num_attention_heads",
+        "num_hidden_layers",
+        "intermediate_size",
+        "max_position_embeddings",
+        "vocab_size",
+        "pad_token_id"
+      ]
+    },
+    "pooling_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pooling_mode_cls_token": {
+          "type": "boolean"
+        },
+        "pooling_mode_mean_tokens": {
+          "type": "boolean"
+        },
+        "pooling_mode_max_tokens": {
+          "type": "boolean"
+        },
+        "pooling_mode_mean_sqrt_len_tokens": {
+          "type": "boolean"
+        },
+        "pooling_mode_weightedmean_tokens": {
+          "type": "boolean"
+        },
+        "pooling_mode_lasttoken": {
+          "type": "boolean"
+        },
+        "include_prompt": {
+          "type": "boolean"
+        },
+        "word_embedding_dimension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "embedding_dimension": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "pooling_mode": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "cls",
+                "max",
+                "mean",
+                "mean_sqrt_len_tokens",
+                "weightedmean",
+                "lasttoken"
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "cls",
+                  "max",
+                  "mean",
+                  "mean_sqrt_len_tokens",
+                  "weightedmean",
+                  "lasttoken"
+                ]
+              },
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true
+            }
+          ]
+        }
+      },
+      "required": [],
+      "anyOf": [
+        {
+          "required": [
+            "word_embedding_dimension"
+          ]
+        },
+        {
+          "required": [
+            "embedding_dimension"
+          ]
+        }
+      ]
+    },
+    "sentence_bert_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_seq_length": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "do_lower_case": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "max_seq_length",
+        "do_lower_case"
+      ]
+    },
+    "sentence_transformers_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "__version__": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sentence_transformers": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+[A-Za-z0-9.+_-]*$",
+              "maxLength": 64
+            },
+            "transformers": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+[A-Za-z0-9.+_-]*$",
+              "maxLength": 64
+            },
+            "pytorch": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+[A-Za-z0-9.+_-]*$",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "sentence_transformers",
+            "transformers",
+            "pytorch"
+          ]
+        }
+      },
+      "required": [
+        "__version__"
+      ]
+    }
+  }
+}

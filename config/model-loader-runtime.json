@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "minilm-st6.2.0-tf5.22.1-static-v1",
+  "status": "DRAFT",
+  "recorded_at": "2026-11-21T13:56:40.552031+00:00",
+  "reference_host": "application-reference",
+  "reference_environment": "/opt/secureai/venv",
+  "python_version": "3.11.13",
+  "packages": {
+    "sentence-transformers": "6.2.0",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "2.4.0"
+  },
+  "source_files": [
+    {
+      "snapshot_path": "packages/sentence_transformers/__init__.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/__init__.py",
+      "sha256": "6ff91912299ebdcec0a663efd0a170906ca37908dcb84f81a254c76415941075",
+      "size_bytes": 3365
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/util/deprecated_import.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/util/deprecated_import.py",
+      "sha256": "9b83fd539b328690a04f341dacbfec73488e824e928ddbddfbe4b63ff2a9ef0b",
+      "size_bytes": 22223
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/util/misc.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/util/misc.py",
+      "sha256": "f7e37b6a3cac47cb2ae694380a2bd0dfb1ddd8fce6611528270cbf5c5168966c",
+      "size_bytes": 15267
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/util/file_io.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/util/file_io.py",
+      "sha256": "e7dc1da9980429c54c3434aaeb5641cf7c31b906be5c5664e61d2ce05e051dd3",
+      "size_bytes": 14653
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/base/model.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/base/model.py",
+      "sha256": "ea361598884525d722df95a22f772e61e4d167a7776f98fcd580a6a280ef2f09",
+      "size_bytes": 103197
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/base/modules/module.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/base/modules/module.py",
+      "sha256": "f809d12df2baa5c735ac1291f5de6626ef843450935c70d8e989f4b50bbc3663",
+      "size_bytes": 24279
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/base/modules/transformer.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/base/modules/transformer.py",
+      "sha256": "de0151d5b233c2b5e941c461f79ad31b4480aafa6768f9bf24bd20bfd640243b",
+      "size_bytes": 142754
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/base/modules/normalize.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/base/modules/normalize.py",
+      "sha256": "13d944a21d9360984af33d04862bd9826f0fb939d50f24744ea0c1b3baebd454",
+      "size_bytes": 2736
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/sentence_transformer/model.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/sentence_transformer/model.py",
+      "sha256": "1bb949a170ba55c7544bfd7566880e8e32b1c11d8ae56860db56f454fb2df67c",
+      "size_bytes": 64147
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/sentence_transformer/modules/__init__.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/sentence_transformer/modules/__init__.py",
+      "sha256": "34de577345872092738c914bc63e9e0297005be64e60547242ac371368960600",
+      "size_bytes": 1178
+    },
+    {
+      "snapshot_path": "packages/sentence_transformers/sentence_transformer/modules/pooling.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/sentence_transformers/sentence_transformer/modules/pooling.py",
+      "sha256": "f9081ef11aa7fd4be8e6caadb49fbc1a38a4750fbbc33b49557ceb376b3d3956",
+      "size_bytes": 17355
+    },
+    {
+      "snapshot_path": "packages/transformers/configuration_utils.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/configuration_utils.py",
+      "sha256": "9556007a5ae2a65b32ab1f3279a42d73c969845a14ece09f5dab98ba2e538878",
+      "size_bytes": 82309
+    },
+    {
+      "snapshot_path": "packages/transformers/models/auto/configuration_auto.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/models/auto/configuration_auto.py",
+      "sha256": "6b6445c2f4dc1599de326caa9d7138c2b56e12a81b8b34ac3386687bb21ada0b",
+      "size_bytes": 20689
+    },
+    {
+      "snapshot_path": "packages/transformers/models/auto/processing_auto.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/models/auto/processing_auto.py",
+      "sha256": "0549d9f3e63e16a98fa636d47cb8a83316839b8be52b7e39e15e4a442f99dae8",
+      "size_bytes": 18789
+    },
+    {
+      "snapshot_path": "packages/transformers/models/auto/tokenization_auto.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/models/auto/tokenization_auto.py",
+      "sha256": "b7ff559b41391006fff9af0d21c87ae36b2a4e68553cb4119199782e4b3e77eb",
+      "size_bytes": 56243
+    },
+    {
+      "snapshot_path": "packages/transformers/models/bert/configuration_bert.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/models/bert/configuration_bert.py",
+      "sha256": "7571591482cb348896e46789f272325cab38a0225b12c1c65a5d4dbbdcdf913b",
+      "size_bytes": 2194
+    },
+    {
+      "snapshot_path": "application/rag/embeddings.py",
+      "installed_path": "/opt/secureai/rag/embeddings.py",
+      "sha256": "e7e751a5907944eba479077acda7da410973c51a465b08aa092278856c1cad7c",
+      "size_bytes": 496
+    }
+  ],
+  "observed_loader_behavior": {
+    "module_resolution": "Exact approved legacy class names resolve through the installed backwards-compatibility module mapping. Candidate class references are never imported by this validator.",
+    "relative_paths": "Loader rejects rooted and parent-traversal paths; project additionally rejects symlinks, backslashes, colon/control characters and ambiguous segments.",
+    "normalize_missing_config": "A missing configuration in the expected local Normalize subfolder yields defaults.",
+    "pooling_dimension_alias": {
+      "word_embedding_dimension": "embedding_dimension"
+    },
+    "pooling_mode_compatibility": "Legacy boolean pooling_mode_* keys are converted; no active mode defaults to mean.",
+    "transformer_legacy_config": "max_seq_length and do_lower_case remain supported constructor inputs; configuration uses sentence_bert_config.json.",
+    "historical_versions": "__version__ and transformers_version inside model files describe the saved model; they are not runtime dependency pins."
+  },
+  "validation_limits": {
+    "max_json_bytes": 2097152,
+    "max_json_depth": 32,
+    "max_json_nodes": 100000
+  },
+  "application_loader_call": {
+    "local_files_only": true,
+    "trust_remote_code": "omitted; reviewed default false",
+    "candidate_directory": "local verified package; no model constructed by this static validator"
+  },
+  "limitations": [
+    "This DRAFT baseline records the observed deployment; it is not an approved release-runtime attestation.",
+    "Selected source hashes do not authenticate the entire operating system or every dependency.",
+    "Tokenizers native code and tensor computation are not executed or attested by these static configuration checks.",
+    "Runtime installation on the build VM and model inference are outside this step."
+  ]
+}

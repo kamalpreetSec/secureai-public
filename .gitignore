@@ -1,0 +1,60 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.api-key
+credentials/
+secrets/
+.oci/
+.ssh/
+tenant-api-keys.json
+# Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Build outputs, reports and local caches
+build/
+dist/
+wheelhouse/
+reports/
+evidence/
+.cache/
+logs/
+*.log
+backups/
+*.bak
+*.pre-*
+# Models and prepared database data
+models/
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.bin
+seed-documents.jsonl
+attack-document.json
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local model-intake and container preparation data
+quarantine/
+cache/
+tmp/
+.docker/
+*.oci.tar
+*.docker.tar

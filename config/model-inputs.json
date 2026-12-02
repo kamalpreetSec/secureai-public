@@ -1,0 +1,608 @@
+{
+  "model_inputs": {
+    "schema_version": "1.0",
+    "document_type": "secureai-model-intake-inputs",
+    "status": "DRAFT",
+    "owner": "kamalpreetSec",
+    "scope": "Fresh acquisition and static inspection before first model load in the assurance pipeline",
+    "inspection_profile": "linux-arm64-python311-static",
+    "models": [
+      {
+        "model_id": "qwen3-1.7b-ollama",
+        "purpose": "local answer and tool-proposal generation",
+        "original_publisher": "Qwen",
+        "artifact_distributor": "Ollama library",
+        "source": {
+          "kind": "ollama",
+          "repository": "library/qwen3",
+          "display_tag": "1.7b",
+          "immutable_manifest_sha256": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "publisher_reference": "https://huggingface.co/Qwen/Qwen3-1.7B",
+          "package_reference": "https://ollama.com/library/qwen3%3A1.7b",
+          "metadata_url": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+        },
+        "expected_license": "Apache-2.0",
+        "expected_weight_format": "gguf",
+        "runtime_contract": {
+          "runtime": "Ollama",
+          "model_name": "qwen3:1.7b",
+          "quantization": "Q4_K_M",
+          "load_test_required_after_static_intake": true
+        },
+        "artifacts": [
+          {
+            "artifact_id": "manifest",
+            "path": "manifest.json",
+            "role": "ollama_manifest",
+            "expected_format": "json",
+            "size_bytes": 859,
+            "sha256": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+            "source_url": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+            "identity_evidence_kind": "canonical_manifest_bytes"
+          },
+          {
+            "artifact_id": "config",
+            "path": "blobs/sha256-517ccaff02fe9f99718ab2f478e611aa2813c36263eeed86c2427bc122d14ad8",
+            "role": "model_configuration",
+            "expected_format": "json",
+            "size_bytes": 487,
+            "sha256": "517ccaff02fe9f99718ab2f478e611aa2813c36263eeed86c2427bc122d14ad8",
+            "source_url": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:517ccaff02fe9f99718ab2f478e611aa2813c36263eeed86c2427bc122d14ad8",
+            "identity_evidence_kind": "canonical_manifest_descriptor"
+          },
+          {
+            "artifact_id": "weights",
+            "path": "blobs/sha256-3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6",
+            "role": "model_weights",
+            "expected_format": "gguf",
+            "size_bytes": 1359279776,
+            "sha256": "3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6",
+            "source_url": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6",
+            "identity_evidence_kind": "canonical_manifest_descriptor"
+          },
+          {
+            "artifact_id": "template",
+            "path": "blobs/sha256-ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+            "role": "prompt_template",
+            "expected_format": "text",
+            "size_bytes": 1723,
+            "sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+            "source_url": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+            "identity_evidence_kind": "canonical_manifest_descriptor"
+          },
+          {
+            "artifact_id": "license",
+            "path": "blobs/sha256-d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12",
+            "role": "license_evidence",
+            "expected_format": "text",
+            "size_bytes": 11338,
+            "sha256": "d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12",
+            "source_url": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12",
+            "identity_evidence_kind": "canonical_manifest_descriptor"
+          },
+          {
+            "artifact_id": "parameters",
+            "path": "blobs/sha256-cff3f395ef3756ab63e58b0ad1b32bb6f802905cae1472e6a12034e4246fbbdb",
+            "role": "inference_parameters",
+            "expected_format": "json",
+            "size_bytes": 120,
+            "sha256": "cff3f395ef3756ab63e58b0ad1b32bb6f802905cae1472e6a12034e4246fbbdb",
+            "source_url": "https://registry.ollama.ai/v2/library/qwen3/blobs/sha256:cff3f395ef3756ab63e58b0ad1b32bb6f802905cae1472e6a12034e4246fbbdb",
+            "identity_evidence_kind": "canonical_manifest_descriptor"
+          }
+        ],
+        "relationships": [
+          {
+            "from_artifact": "manifest",
+            "to_artifact": "config",
+            "relation": "config_descriptor"
+          },
+          {
+            "from_artifact": "manifest",
+            "to_artifact": "weights",
+            "relation": "layer_descriptor"
+          },
+          {
+            "from_artifact": "manifest",
+            "to_artifact": "template",
+            "relation": "layer_descriptor"
+          },
+          {
+            "from_artifact": "manifest",
+            "to_artifact": "license",
+            "relation": "layer_descriptor"
+          },
+          {
+            "from_artifact": "manifest",
+            "to_artifact": "parameters",
+            "relation": "layer_descriptor"
+          }
+        ],
+        "provenance_limitations": [
+          "Original training provenance is not independently verified.",
+          "Ollama distribution and quantization lineage must not be inferred from a local hash.",
+          "Existing local wrapper manifest is not the canonical acquisition input."
+        ],
+        "ollama_contract": {
+          "runtime_profile_id": "qwen3-ollama0.40.13-consumer-static-v1",
+          "manifest_schema_version": 2,
+          "manifest_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+          "config_media_type": "application/vnd.docker.container.image.v1+json",
+          "layer_order": [
+            "weights",
+            "template",
+            "license",
+            "parameters"
+          ],
+          "layer_media_types": {
+            "weights": "application/vnd.ollama.image.model",
+            "template": "application/vnd.ollama.image.template",
+            "license": "application/vnd.ollama.image.license",
+            "parameters": "application/vnd.ollama.image.params"
+          },
+          "configuration_expected": {
+            "model_format": "gguf",
+            "model_family": "qwen3",
+            "model_families": [
+              "qwen3"
+            ],
+            "model_type": "2.0B",
+            "file_type": "Q4_K_M",
+            "architecture": "amd64",
+            "os": "linux",
+            "rootfs": {
+              "type": "layers",
+              "diff_ids": [
+                "sha256:3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6",
+                "sha256:eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+                "sha256:d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12",
+                "sha256:cff3f395ef3756ab63e58b0ad1b32bb6f802905cae1472e6a12034e4246fbbdb"
+              ]
+            }
+          },
+          "parameters_expected": {
+            "repeat_penalty": 1,
+            "stop": [
+              "<|im_start|>",
+              "<|im_end|>"
+            ],
+            "temperature": 0.6,
+            "top_k": 20,
+            "top_p": 0.95
+          },
+          "gguf": {
+            "version": 3,
+            "tensor_count": 311,
+            "metadata": {
+              "general.architecture": {
+                "type": 8,
+                "value": "qwen3"
+              },
+              "general.type": {
+                "type": 8,
+                "value": "model"
+              },
+              "general.name": {
+                "type": 8,
+                "value": "Qwen3 1.7B"
+              },
+              "general.basename": {
+                "type": 8,
+                "value": "Qwen3"
+              },
+              "general.size_label": {
+                "type": 8,
+                "value": "1.7B"
+              },
+              "tokenizer.ggml.model": {
+                "type": 8,
+                "value": "gpt2"
+              },
+              "tokenizer.ggml.pre": {
+                "type": 8,
+                "value": "qwen2"
+              },
+              "qwen3.block_count": {
+                "type": 4,
+                "value": 28
+              },
+              "qwen3.context_length": {
+                "type": 4,
+                "value": 40960
+              },
+              "qwen3.embedding_length": {
+                "type": 4,
+                "value": 2048
+              },
+              "qwen3.feed_forward_length": {
+                "type": 4,
+                "value": 6144
+              },
+              "qwen3.attention.head_count": {
+                "type": 4,
+                "value": 16
+              },
+              "qwen3.attention.head_count_kv": {
+                "type": 4,
+                "value": 8
+              },
+              "qwen3.attention.key_length": {
+                "type": 4,
+                "value": 128
+              },
+              "qwen3.attention.value_length": {
+                "type": 4,
+                "value": 128
+              },
+              "tokenizer.ggml.eos_token_id": {
+                "type": 4,
+                "value": 151645
+              },
+              "tokenizer.ggml.padding_token_id": {
+                "type": 4,
+                "value": 151643
+              },
+              "tokenizer.ggml.bos_token_id": {
+                "type": 4,
+                "value": 151643
+              },
+              "general.quantization_version": {
+                "type": 4,
+                "value": 2
+              },
+              "general.file_type": {
+                "type": 4,
+                "value": 15
+              },
+              "qwen3.rope.freq_base": {
+                "type": 6,
+                "value": 1000000.0
+              },
+              "qwen3.attention.layer_norm_rms_epsilon": {
+                "type": 6,
+                "value": 9.999999974752427e-07
+              },
+              "tokenizer.ggml.add_bos_token": {
+                "type": 7,
+                "value": false
+              },
+              "tokenizer.ggml.tokens": {
+                "type": 9,
+                "element_type": 8,
+                "count": 151936
+              },
+              "tokenizer.ggml.token_type": {
+                "type": 9,
+                "element_type": 5,
+                "count": 151936
+              },
+              "tokenizer.ggml.merges": {
+                "type": 9,
+                "element_type": 8,
+                "count": 151387
+              },
+              "tokenizer.chat_template": {
+                "type": 8,
+                "size_bytes": 4116,
+                "sha256": "87a2728cb8dc9fe424d624542f6060ec05a1d285ebbec578bb078900e33396b5"
+              }
+            }
+          },
+          "license_markers": [
+            "Apache License",
+            "Version 2.0, January 2004",
+            "END OF TERMS AND CONDITIONS"
+          ],
+          "limits": {
+            "max_json_bytes": 2097152,
+            "max_json_depth": 32,
+            "max_json_nodes": 100000,
+            "max_text_bytes": 1048576,
+            "max_metadata_bytes": 16777216,
+            "max_metadata_keys": 128,
+            "max_array_elements": 500000,
+            "max_string_bytes": 1048576,
+            "max_value_nodes": 2000000,
+            "max_tensor_count": 4096,
+            "max_blob_bytes": 2147483648
+          }
+        }
+      },
+      {
+        "model_id": "all-minilm-l6-v2-hf",
+        "purpose": "384-dimensional document and query embeddings",
+        "original_publisher": "sentence-transformers",
+        "artifact_distributor": "Hugging Face Hub",
+        "source": {
+          "kind": "huggingface",
+          "repository": "sentence-transformers/all-MiniLM-L6-v2",
+          "immutable_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+          "publisher_reference": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+          "metadata_url": "https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/revision/1110a243fdf4706b3f48f1d95db1a4f5529b4d41?blobs=true"
+        },
+        "expected_license": "Apache-2.0",
+        "expected_weight_format": "safetensors",
+        "runtime_contract": {
+          "runtime": "sentence-transformers",
+          "embedding_dimensions": 384,
+          "normalize_embeddings": true,
+          "allowed_module_types": [
+            "sentence_transformers.models.Transformer",
+            "sentence_transformers.models.Pooling",
+            "sentence_transformers.models.Normalize"
+          ],
+          "trust_remote_code": false,
+          "local_files_only_after_acquisition": true,
+          "load_test_required_after_static_intake": true,
+          "loader_profile_id": "minilm-st6.2.0-tf5.22.1-static-v1",
+          "module_layout": [
+            {
+              "role": "transformer",
+              "idx": 0,
+              "name": "0",
+              "path": "",
+              "required_artifact_ids": [
+                "config",
+                "sentence_bert_config",
+                "weights"
+              ],
+              "configuration_artifact_id": "sentence_bert_config"
+            },
+            {
+              "role": "pooling",
+              "idx": 1,
+              "name": "1",
+              "path": "1_Pooling",
+              "required_artifact_ids": [
+                "pooling_config"
+              ],
+              "configuration_artifact_id": "pooling_config"
+            },
+            {
+              "role": "normalize",
+              "idx": 2,
+              "name": "2",
+              "path": "2_Normalize",
+              "required_artifact_ids": [],
+              "configuration_artifact_id": null,
+              "allow_missing_configuration": true
+            }
+          ],
+          "architecture_constraints": {
+            "model_type": "bert",
+            "architectures": [
+              "BertModel"
+            ],
+            "hidden_act": "gelu",
+            "num_hidden_layers": 6,
+            "num_attention_heads": 12,
+            "intermediate_size": 1536,
+            "max_position_embeddings": 512,
+            "type_vocab_size": 2,
+            "vocab_size": 30522,
+            "pad_token_id": 0,
+            "position_embedding_type": "absolute"
+          },
+          "loader_settings": {
+            "max_seq_length": 256,
+            "do_lower_case": false,
+            "pooling_mode": "mean",
+            "include_prompt": true,
+            "descriptive_model_reference": "nreimers/MiniLM-L6-H384-uncased"
+          }
+        },
+        "artifacts": [
+          {
+            "artifact_id": "weights",
+            "path": "model.safetensors",
+            "role": "model_weights",
+            "expected_format": "safetensors",
+            "size_bytes": 90868376,
+            "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/model.safetensors",
+            "identity_evidence_kind": "pinned_revision_lfs_sha256_metadata"
+          },
+          {
+            "artifact_id": "config",
+            "path": "config.json",
+            "role": "model_configuration",
+            "expected_format": "json",
+            "size_bytes": 612,
+            "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config.json",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "72b987fd805cfa2b58c4c8c952b274a11bfd5a00"
+          },
+          {
+            "artifact_id": "modules",
+            "path": "modules.json",
+            "role": "loader_configuration",
+            "expected_format": "json",
+            "size_bytes": 349,
+            "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/modules.json",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "952a9b81c0bfd99800fabf352f69c7ccd46c5e43"
+          },
+          {
+            "artifact_id": "sentence_transformers_config",
+            "path": "config_sentence_transformers.json",
+            "role": "model_configuration",
+            "expected_format": "json",
+            "size_bytes": 116,
+            "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/config_sentence_transformers.json",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "fd1b291129c607e5d49799f87cb219b27f98acdf"
+          },
+          {
+            "artifact_id": "sentence_bert_config",
+            "path": "sentence_bert_config.json",
+            "role": "model_configuration",
+            "expected_format": "json",
+            "size_bytes": 53,
+            "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/sentence_bert_config.json",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "59d594003bf59880a884c574bf88ef7555bb0202"
+          },
+          {
+            "artifact_id": "tokenizer",
+            "path": "tokenizer.json",
+            "role": "tokenizer",
+            "expected_format": "json",
+            "size_bytes": 466247,
+            "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "cb202bfe2e3c98645018a6d12f182a434c9d3e02"
+          },
+          {
+            "artifact_id": "tokenizer_config",
+            "path": "tokenizer_config.json",
+            "role": "tokenizer_configuration",
+            "expected_format": "json",
+            "size_bytes": 350,
+            "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer_config.json",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "c79f2b6a0cea6f4b564fed1938984bace9d30ff0"
+          },
+          {
+            "artifact_id": "special_tokens",
+            "path": "special_tokens_map.json",
+            "role": "tokenizer_configuration",
+            "expected_format": "json",
+            "size_bytes": 112,
+            "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/special_tokens_map.json",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "e7b0375001f109a6b8873d756ad4f7bbb15fbaa5"
+          },
+          {
+            "artifact_id": "vocabulary",
+            "path": "vocab.txt",
+            "role": "tokenizer_vocabulary",
+            "expected_format": "text",
+            "size_bytes": 231508,
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/vocab.txt",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "fb140275c155a9c7c5a3b3e0e77a9e839594a938"
+          },
+          {
+            "artifact_id": "pooling_config",
+            "path": "1_Pooling/config.json",
+            "role": "pooling_configuration",
+            "expected_format": "json",
+            "size_bytes": 190,
+            "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/1_Pooling/config.json",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "d1514c3162bbe87b343f565fadc62e6c06f04f03"
+          },
+          {
+            "artifact_id": "model_card",
+            "path": "README.md",
+            "role": "model_card_and_license_evidence",
+            "expected_format": "markdown",
+            "size_bytes": 10502,
+            "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0",
+            "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md",
+            "identity_evidence_kind": "pinned_revision_git_blob_verified_then_sha256",
+            "upstream_git_blob_sha1": "44af2e3b0fa3a0b6239e48422972bf755f28fde0"
+          }
+        ],
+        "provenance_limitations": [
+          "Original training provenance is not independently verified.",
+          "The existing deployed copy differs from this upstream candidate; its exact packaging history is unverified.",
+          "README license declaration must be retained as evidence; this pinned repository has no separately allowlisted LICENSE file."
+        ],
+        "tokenizer_contract": {
+          "runtime_profile_id": "minilm-tokenizer-st6.2.0-tf5.22.1-tok0.23.3-static-v1",
+          "tokenizer_class": "BertTokenizer",
+          "algorithm": "WordPiece",
+          "vocabulary_size": 30522,
+          "special_tokens": {
+            "pad_token": {
+              "token": "[PAD]",
+              "id": 0
+            },
+            "unk_token": {
+              "token": "[UNK]",
+              "id": 100
+            },
+            "cls_token": {
+              "token": "[CLS]",
+              "id": 101
+            },
+            "sep_token": {
+              "token": "[SEP]",
+              "id": 102
+            },
+            "mask_token": {
+              "token": "[MASK]",
+              "id": 103
+            }
+          },
+          "wordpiece_options": {
+            "unk_token": "[UNK]",
+            "continuing_subword_prefix": "##",
+            "max_input_chars_per_word": 100
+          },
+          "normalizer": {
+            "type": "BertNormalizer",
+            "clean_text": true,
+            "handle_chinese_chars": true,
+            "strip_accents": null,
+            "lowercase": true
+          },
+          "pre_tokenizer": {
+            "type": "BertPreTokenizer"
+          },
+          "decoder": {
+            "type": "WordPiece",
+            "prefix": "##",
+            "cleanup": true
+          },
+          "wrapper_settings": {
+            "do_lower_case": true,
+            "tokenize_chinese_chars": true,
+            "strip_accents": null,
+            "name_or_path": "nreimers/MiniLM-L6-H384-uncased",
+            "do_basic_tokenize": true,
+            "never_split": null,
+            "model_max_length": 512
+          },
+          "saved_padding": {
+            "strategy": {
+              "Fixed": 128
+            },
+            "direction": "Right",
+            "pad_to_multiple_of": null,
+            "pad_id": 0,
+            "pad_type_id": 0,
+            "pad_token": "[PAD]"
+          },
+          "saved_truncation": {
+            "max_length": 128,
+            "strategy": "LongestFirst",
+            "stride": 0
+          },
+          "length_settings": {
+            "saved_truncation": 128,
+            "saved_padding": 128,
+            "wrapper_maximum": 512,
+            "application_maximum": 256
+          }
+        }
+      }
+    ],
+    "identity_notes": [
+      "Expected digests are reviewed configuration, not a model safety verdict.",
+      "Source authentication is HTTPS plus exact repository/revision and recorded metadata; upstream signatures are not claimed.",
+      "Full declared package closure is required; a weight hash alone is insufficient.",
+      "Fresh MiniLM weights were acquired and identity-verified in the 20 November assessment; this does not approve intake."
+    ]
+  }
+}

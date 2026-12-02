@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "target": "Oracle Linux 9 ARM64 / CPython 3.11",
+  "selection": "One compatible binary wheel per distribution; no source distributions",
+  "dependency_set": "Closure from the existing assessment environment, checked against declared version constraints",
+  "fresh_install_validated": true,
+  "packages": [
+    {
+      "name": "bandit",
+      "version": "1.9.4",
+      "wheel": "bandit-1.9.4-py3-none-any.whl",
+      "sha256": "f89ffa663767f5a0585ea075f01020207e966a9c0f2b9ef56a57c7963a3f6f8e",
+      "metadata_source": "https://pypi.org/pypi/bandit/1.9.4/json"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.23",
+      "wheel": "certifi-2026.10.23-py3-none-any.whl",
+      "sha256": "e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1",
+      "metadata_source": "https://pypi.org/pypi/certifi/2026.10.23/json"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "wheel": "charset_normalizer-3.5.2-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "d760fe2a4d7c3b226cb9026d6a842868d52a7901bd98420e1baf14e80da85cf5",
+      "metadata_source": "https://pypi.org/pypi/charset-normalizer/3.5.2/json"
+    },
+    {
+      "name": "detect-secrets",
+      "version": "1.5.0",
+      "wheel": "detect_secrets-1.5.0-py3-none-any.whl",
+      "sha256": "e24e7b9b5a35048c313e983f76c4bd09dad89f045ff059e354f9943bf45aa060",
+      "metadata_source": "https://pypi.org/pypi/detect-secrets/1.5.0/json"
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "wheel": "idna-3.20-py3-none-any.whl",
+      "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+      "metadata_source": "https://pypi.org/pypi/idna/3.20/json"
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "wheel": "markdown_it_py-4.3.0-py3-none-any.whl",
+      "sha256": "7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa",
+      "metadata_source": "https://pypi.org/pypi/markdown-it-py/4.3.0/json"
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "wheel": "mdurl-0.1.2-py3-none-any.whl",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "metadata_source": "https://pypi.org/pypi/mdurl/0.1.2/json"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "wheel": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+      "metadata_source": "https://pypi.org/pypi/Pygments/2.21.0/json"
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "wheel": "pyyaml-6.0.3-cp311-cp311-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl",
+      "sha256": "10892704fc220243f5305762e276552a0395f7beb4dbf9b14ec8fd43b57f126c",
+      "metadata_source": "https://pypi.org/pypi/PyYAML/6.0.3/json"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "wheel": "requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0",
+      "metadata_source": "https://pypi.org/pypi/requests/2.34.2/json"
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "wheel": "rich-15.0.0-py3-none-any.whl",
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb",
+      "metadata_source": "https://pypi.org/pypi/rich/15.0.0/json"
+    },
+    {
+      "name": "stevedore",
+      "version": "5.10.0",
+      "wheel": "stevedore-5.10.0-py3-none-any.whl",
+      "sha256": "47c48dc09e75933106c1bba0a7690eef3b5acecdb807df6d47cc40b2532fa927",
+      "metadata_source": "https://pypi.org/pypi/stevedore/5.10.0/json"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "wheel": "urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+      "metadata_source": "https://pypi.org/pypi/urllib3/2.8.0/json"
+    }
+  ],
+  "actions": [
+    {
+      "repository": "actions/checkout",
+      "version": "v7.0.1",
+      "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    {
+      "repository": "actions/upload-artifact",
+      "version": "v7.0.2",
+      "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    {
+      "repository": "actions/setup-python",
+      "version": "v6 reference reviewed on 2026-12-02",
+      "commit": "ece7cb06caefa5fff74198d8649806c4678c61a1"
+    }
+  ],
+  "validation": {
+    "finished_at_utc": "2026-11-18T11:17:16.762693+00:00",
+    "target": "Oracle Linux 9.8 ARM64 / Python 3.11.13",
+    "pinned_distributions_verified": 13,
+    "pip_check": "PASS",
+    "synthetic_cases_passed": 9,
+    "github_workflow_executed": false,
+    "application_assessed": false
+  },
+  "public_ci": {
+    "status": "prepared_not_executed",
+    "workflow": ".github/workflows/source-checks.yml",
+    "runner": "ubuntu-24.04-arm",
+    "python": "3.11",
+    "installation_validated": false,
+    "tests": [
+      "ci/test_bandit_reporting.py",
+      "ci/test_explicit_validation.py"
+    ],
+    "test_modes": [
+      "normal",
+      "optimized"
+    ],
+    "source_gate": "ci/source_checks.py",
+    "permissions": {
+      "contents": "read"
+    },
+    "artifact_retention_days": 7
+  }
+}

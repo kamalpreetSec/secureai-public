@@ -1,0 +1,880 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:secureai:schema:model-intake-report:1.0",
+  "title": "SecureAI model intake evidence and final report v1",
+  "description": "Structural validation only. Validate with date-time FormatChecker before Conftest. Rego evaluates pre-decision evidence against trusted data; a separate assembler records its actual result in the final report.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "report_type": {
+      "type": "string",
+      "enum": [
+        "secureai-static-model-intake-evidence",
+        "secureai-static-model-intake"
+      ]
+    },
+    "execution_kind": {
+      "type": "string",
+      "enum": [
+        "pipeline",
+        "synthetic_validation"
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "model_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "ollama",
+            "huggingface"
+          ]
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "immutable_identity": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "source_verification_outcome": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ERROR",
+            "INCONCLUSIVE"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "repository",
+        "immutable_identity",
+        "source_verification_outcome"
+      ]
+    },
+    "configuration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inputs_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "report_schema_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rego_bundle_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "toolchain_manifest_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "inputs_sha256",
+        "report_schema_sha256",
+        "rego_bundle_sha256",
+        "toolchain_manifest_sha256"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "declared_spdx": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ERROR",
+            "INCONCLUSIVE"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        }
+      },
+      "required": [
+        "declared_spdx",
+        "decision",
+        "evidence_ids"
+      ]
+    },
+    "tools": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/tool"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "isolation_outcome": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ERROR",
+            "INCONCLUSIVE"
+          ]
+        },
+        "inference_performed": {
+          "type": "boolean"
+        },
+        "unpickling_performed": {
+          "type": "boolean"
+        },
+        "remote_model_code_executed": {
+          "type": "boolean"
+        },
+        "network_enabled_during_inspection": {
+          "type": "boolean"
+        },
+        "sensitive_credentials_present": {
+          "type": "boolean"
+        },
+        "resource_limits_verified": {
+          "type": "boolean"
+        },
+        "read_only_inputs_verified": {
+          "type": "boolean"
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        }
+      },
+      "required": [
+        "isolation_outcome",
+        "inference_performed",
+        "unpickling_performed",
+        "remote_model_code_executed",
+        "network_enabled_during_inspection",
+        "sensitive_credentials_present",
+        "resource_limits_verified",
+        "read_only_inputs_verified",
+        "evidence_ids"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "decision": {
+      "$ref": "#/$defs/decision"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "report_type",
+    "execution_kind",
+    "run_id",
+    "source_commit",
+    "started_at",
+    "finished_at",
+    "model_id",
+    "source",
+    "configuration",
+    "artifacts",
+    "license",
+    "tools",
+    "checks",
+    "findings",
+    "inspection",
+    "evidence",
+    "limitations"
+  ],
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "source_metadata",
+            "license",
+            "artifact_inventory",
+            "format_validation",
+            "modelaudit_report",
+            "clamav_report",
+            "toolchain_manifest",
+            "inspection_profile",
+            "conftest_result",
+            "rego_policy_bundle"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\x00-\\x1f\\x7f]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "evidence_id",
+        "kind",
+        "path",
+        "sha256",
+        "description"
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "type": "string",
+          "enum": [
+            "modelaudit",
+            "clamav"
+          ]
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "skipped",
+            "unsupported",
+            "error",
+            "not_run"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        }
+      },
+      "required": [
+        "tool",
+        "state",
+        "evidence_ids",
+        "reason_codes"
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^(?!/)(?!.*\\\\)(?!.*:)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\x00-\\x1f\\x7f]+$"
+        },
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+        },
+        "expected_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observed_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_size_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "identity_outcome": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ERROR",
+            "INCONCLUSIVE"
+          ]
+        },
+        "detected_format": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coverage"
+          }
+        }
+      },
+      "required": [
+        "artifact_id",
+        "path",
+        "role",
+        "expected_sha256",
+        "observed_sha256",
+        "expected_size_bytes",
+        "observed_size_bytes",
+        "identity_outcome",
+        "detected_format",
+        "coverage"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ERROR",
+            "INCONCLUSIVE"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "check_id",
+        "outcome",
+        "evidence_ids",
+        "reason_codes",
+        "summary"
+      ]
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+        },
+        "tool": {
+          "type": "string",
+          "enum": [
+            "modelaudit",
+            "clamav"
+          ]
+        },
+        "artifact_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rule_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "malware_detected": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        }
+      },
+      "required": [
+        "finding_id",
+        "tool",
+        "artifact_ids",
+        "severity",
+        "rule_id",
+        "malware_detected",
+        "summary",
+        "evidence_ids"
+      ],
+      "description": "Severity preserves the scanner-native label. ModelAudit labels are compared case-insensitively by Rego; unknown/null values are retained for explicit rejection. ClamAV uses malware outcomes rather than an invented severity.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "tool": {
+                "const": "clamav"
+              }
+            },
+            "required": [
+              "tool"
+            ]
+          },
+          "then": {
+            "properties": {
+              "severity": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "clamav_database": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "database_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "database_timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "freshness_outcome": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ERROR",
+            "INCONCLUSIVE"
+          ]
+        },
+        "database_manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "database_version",
+        "database_timestamp",
+        "freshness_outcome",
+        "database_manifest_sha256"
+      ]
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "type": "string",
+          "enum": [
+            "modelaudit",
+            "clamav",
+            "conftest"
+          ]
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "execution_state": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "partial",
+            "skipped",
+            "unsupported",
+            "error",
+            "not_run"
+          ]
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "toolchain_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        },
+        "signature_database": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/clamav_database"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "tool",
+        "version",
+        "execution_state",
+        "exit_code",
+        "toolchain_sha256",
+        "evidence_ids",
+        "signature_database"
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "PASS",
+            "FAIL",
+            "ERROR",
+            "INCONCLUSIVE"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_.-]{0,127}$"
+          }
+        },
+        "evaluated_policy_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "approval_scope": {
+          "type": "string",
+          "enum": [
+            "none",
+            "isolated_evaluation_only"
+          ]
+        },
+        "production_promotion_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "outcome",
+        "reason_codes",
+        "evaluated_policy_id",
+        "approval_scope",
+        "production_promotion_permitted"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "PASS"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "approval_scope": {
+                "const": "isolated_evaluation_only"
+              },
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "approval_scope": {
+                "const": "none"
+              },
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "report_type": {
+            "const": "secureai-static-model-intake-evidence"
+          }
+        },
+        "required": [
+          "report_type"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "decision"
+          ]
+        },
+        "properties": {
+          "tools": {
+            "items": {
+              "properties": {
+                "tool": {
+                  "type": "string",
+                  "enum": [
+                    "modelaudit",
+                    "clamav"
+                  ]
+                }
+              }
+            }
+          },
+          "evidence": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "source_metadata",
+                    "license",
+                    "artifact_inventory",
+                    "format_validation",
+                    "modelaudit_report",
+                    "clamav_report",
+                    "toolchain_manifest",
+                    "inspection_profile",
+                    "rego_policy_bundle"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "decision"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_kind": {
+            "const": "synthetic_validation"
+          }
+        },
+        "required": [
+          "execution_kind"
+        ]
+      },
+      "then": {
+        "properties": {
+          "limitations": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+name: Public source checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-source-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-checks:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # reviewed v6 reference
+        with:
+          python-version: '3.11'
+
+      - name: Install locked source-check tools
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/secureai-source-tools"
+          "$RUNNER_TEMP/secureai-source-tools/bin/python" -m pip --isolated install \
+            --require-hashes --only-binary=:all: --no-cache-dir \
+            -r ci/requirements-source-checks.txt
+          "$RUNNER_TEMP/secureai-source-tools/bin/python" -m pip check
+
+      - name: Run targeted CI tests
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/secureai-source-tools/bin/python" -B -m unittest discover -s ci -p 'test_*.py' -v
+          "$RUNNER_TEMP/secureai-source-tools/bin/python" -B -O -m unittest discover -s ci -p 'test_*.py' -v
+
+      - name: Check tracked source
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/secureai-source-tools/bin/python" -B ci/source_checks.py \
+            --report-dir "$RUNNER_TEMP/secureai-source-checks-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+      - name: Upload sanitized source reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-source-checks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/secureai-source-checks-${{ github.run_id }}-${{ github.run_attempt }}/source-checks.json
+            ${{ runner.temp }}/secureai-source-checks-${{ github.run_id }}-${{ github.run_attempt }}/syntax.json
+            ${{ runner.temp }}/secureai-source-checks-${{ github.run_id }}-${{ github.run_attempt }}/bandit.json
+            ${{ runner.temp }}/secureai-source-checks-${{ github.run_id }}-${{ github.run_attempt }}/secrets.json
+          if-no-files-found: warn
+          retention-days: 7
+          include-hidden-files: false

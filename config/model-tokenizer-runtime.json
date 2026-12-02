@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "minilm-tokenizer-st6.2.0-tf5.22.1-tok0.23.3-static-v1",
+  "status": "DRAFT",
+  "reference_host": "application-reference",
+  "reference_environment": "/opt/secureai/venv",
+  "packages": {
+    "sentence-transformers": "6.2.0",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "torch": "2.15.0",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "2.4.0"
+  },
+  "base_loader_profile_sha256": "d6119a5ae6d3440619d4c5188511be694b5ac57c68ac3c266ce4e1fa3f7dfaaf",
+  "source_files": [
+    {
+      "snapshot_path": "packages/transformers/tokenization_utils_tokenizers.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/tokenization_utils_tokenizers.py",
+      "sha256": "fb8cea94b50b08aadf93007b3ded23a71a4f3a7572f3c582ec799f2e071c6c26",
+      "size_bytes": 73780
+    },
+    {
+      "snapshot_path": "packages/transformers/tokenization_utils_base.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/tokenization_utils_base.py",
+      "sha256": "a70a4eda47e15756cb4ddd10ecd3a4c2c92d00b556fc00c47e7ce8a6bdb15dbd",
+      "size_bytes": 187884
+    },
+    {
+      "snapshot_path": "packages/transformers/tokenization_python.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/tokenization_python.py",
+      "sha256": "d56b6f7fef8a5b5f9bc95068d11ed8197c8ab5bf6343d009b27d7a17c5279db2",
+      "size_bytes": 62871
+    },
+    {
+      "snapshot_path": "packages/transformers/models/bert/tokenization_bert.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/models/bert/tokenization_bert.py",
+      "sha256": "ff6ab7214c7b8edc33e04585cbaffabde081f53641a1f1650d0803a91ef8d028",
+      "size_bytes": 6075
+    },
+    {
+      "snapshot_path": "packages/transformers/models/bert/__init__.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/models/bert/__init__.py",
+      "sha256": "9e7e58debccaacc09af96f287f5defa1c6161ff3ec65daf482ccbe75648ad6a2",
+      "size_bytes": 1884
+    },
+    {
+      "snapshot_path": "packages/transformers/models/auto/__init__.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/transformers/models/auto/__init__.py",
+      "sha256": "9fb0ba563f0234295ddbcd3478b4cd84c936fd9bb6abee6b8d6a48c304addba4",
+      "size_bytes": 2032
+    },
+    {
+      "snapshot_path": "packages/tokenizers/__init__.py",
+      "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/tokenizers/__init__.py",
+      "sha256": "b1cee924695651af5c3dab98e8c34406ab355a2cc1d633228646c470210e649e",
+      "size_bytes": 3152
+    }
+  ],
+  "native_component": {
+    "snapshot_path": "native/tokenizers.abi3.so",
+    "installed_path": "/opt/secureai/venv/lib64/python3.11/site-packages/tokenizers/tokenizers.abi3.so",
+    "size_bytes": 11130232,
+    "sha256": "eb4d4fab7a667086711cfc6b7f0fba6c0275c2059da0f07d52c917bfa854a20d"
+  },
+  "validation_limits": {
+    "max_json_bytes": 2097152,
+    "max_json_depth": 32,
+    "max_json_nodes": 100000
+  },
+  "reviewed_behavior": {
+    "construction": "ST legacy max_seq_length=256 becomes processor_kwargs.model_max_length when no explicit override exists.",
+    "processor_selection": "AutoProcessor falls back to AutoTokenizer for the reviewed BERT config; no custom processor/map is permitted.",
+    "class_selection": "The reviewed BertTokenizer uses TokenizersBackend; unknown class fallback is not accepted by this contract.",
+    "vocabulary": "BERT conversion extracts vocabulary from tokenizer.json; vocab.txt is retained for original-package consistency, not declared mandatory for every deployment.",
+    "normalizer": "BertTokenizer constructs normalization from wrapper kwargs; require serialized and wrapper settings to agree.",
+    "postprocessor": "BertTokenizer reconstructs CLS/input/SEP single/pair templates with resolved special IDs.",
+    "call_settings": "ST normal dense text preprocessing requests padding=True and truncation=longest_first; tokenizer uses construction maximum when no per-call maximum is supplied.",
+    "saved_settings": "Backend can preserve initial saved 128 settings; encoding preparation can override them. Static analysis is not observed execution."
+  },
+  "limitations": [
+    "Observed DRAFT deployment baseline, not independently authenticated upstream provenance.",
+    "The native binary identity is recorded from the application VM but native code is not audited/executed by static validation.",
+    "No model/tokenizer instance is constructed; native conversion and actual encoding remain separate controlled tests.",
+    "Selected source bindings do not cover the full OS or every transitive dependency."
+  ]
+}

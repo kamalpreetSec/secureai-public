@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "status": "DRAFT",
+  "profile_id": "linux-arm64-python311-static",
+  "scope": "Synthetic collector validation; real acquisition and admission are disabled",
+  "quarantine_root": "/home/secureai-runner/model-intake-collector-validation/quarantine",
+  "platform": {
+    "system": "Linux",
+    "machine": "aarch64",
+    "python": "3.11"
+  },
+  "limits": {
+    "hash_chunk_bytes": 4194304,
+    "supporting_file_bytes": 2097152,
+    "wall_seconds": 360,
+    "cpu_seconds": 330,
+    "address_space_bytes": 6442450944,
+    "output_bytes": 16777216,
+    "modelaudit_max_size": "2GB",
+    "modelaudit_timeout_seconds": 300,
+    "clamav_max_filesize": "1536M",
+    "clamav_max_scansize": "1800M",
+    "clamav_max_scantime_ms": 300000,
+    "clamav_database_max_age_hours": 48
+  },
+  "isolation": {
+    "mechanism": "unprivileged user/network/mount namespaces; read-only quarantine input bind mount; dropped capabilities; no-new-privileges",
+    "full_filesystem_sandbox": false,
+    "real_acquisition_enabled": false,
+    "pipeline_admission_enabled": false
+  },
+  "tools": {
+    "modelaudit": {
+      "version": "0.2.57",
+      "executable": "/home/secureai-runner/tools/modelaudit/0.2.57/.venv/bin/modelaudit",
+      "executable_sha256": "696dd5a1913e8330c62d291b06346b059345c621278a4da6e842384ce96d8ca4",
+      "installation_root": "/home/secureai-runner/tools/modelaudit/0.2.57/.venv",
+      "installation_tree_sha256": "953538b965d25eb432f517f400de28e941a789029c20772c9a9c726ade4e8880",
+      "upstream_artifact_sha256": "287a8e8ea50084f480da3df16aa6f88a40e0068227dabb023c304512c750e566",
+      "provenance_verification_record": "/home/opc/secureai-assurance/tool-verification/modelaudit-0.2.57/"
+    },
+    "clamav": {
+      "version": "1.5.5",
+      "executable": "/home/secureai-runner/tools/clamav/1.5.5/usr/local/bin/clamscan",
+      "executable_sha256": "66136e0e803936cfe8ea948498fdbbf3c5ad22d703598a2fbb98745fa6df8a66",
+      "installation_root": "/home/secureai-runner/tools/clamav/1.5.5/usr/local",
+      "installation_tree_sha256": "5c3aa38a0b13806a3894764e552858655ed661f60e82100f39346c36a09f80ea",
+      "upstream_artifact_sha256": "94f4b62fc9c7f317f28cc01eff212e3a299781a5be34b88c08f86278ad83f72b",
+      "signature_key_fingerprint": "5BADCA2665EF59DCF8A23D8B707F0DB480836771",
+      "database_directory": "/home/secureai-runner/tools/clamav/1.5.5/database",
+      "database_update_record": "/home/secureai-runner/tools/clamav/1.5.5/database.json",
+      "certificate_directory": "/home/secureai-runner/tools/clamav/1.5.5/usr/local/etc/certs"
+    },
+    "conftest": {
+      "version": "0.71.1",
+      "executable": "/home/secureai-runner/tools/conftest/0.71.1/conftest",
+      "executable_sha256": "c0de4f72445c98e4cbffa7a6f87f94ce649636c40581169a9188359a8baff87e"
+    }
+  },
+  "notes": [
+    "Installation tree digests bind the existing reviewed tool files, excluding bytecode caches; they do not independently authenticate the operating system.",
+    "Executable hashes do not replace upstream signature/attestation verification.",
+    "Freshness is checked against signed daily-database header time, not merely local download time.",
+    "No synthetic evidence or DRAFT configuration can approve real model intake."
+  ]
+}
