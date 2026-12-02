@@ -30,4 +30,4 @@ Reference specifications and upstream guidance:
 - Trivy SBOM documentation: https://trivy.dev/docs/latest/guide/supply-chain/sbom/
 - GitHub attestation prerequisites: https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations
 
-These documents describe the intended pipeline. They do not claim the workflow, scans, signing backend or evaluation has been implemented for this source baseline.
+The build, signing and runtime-evaluation stages described here remain planned. GitHub-hosted source checks and targeted CI tests are implemented and passed on source revision 8eac014; see [CI scope and results](../ci/README.md). This source-only result does not establish a completed release build, dependency vulnerability gate, real-model runtime evaluation or attestation.

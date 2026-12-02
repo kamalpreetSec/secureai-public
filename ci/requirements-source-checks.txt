@@ -1,7 +1,8 @@
 # Source-check tools and transitive dependencies.
 # Target: Oracle Linux 9 ARM64, CPython 3.11.
 # Wheel hashes from PyPI release metadata; fresh install validated on Oracle Linux 9 ARM64.
-# Ubuntu 24.04 ARM64 / CPython 3.11 hosted-runner installation remains unvalidated.
+# Also installed successfully on GitHub-hosted Ubuntu 24.04 ARM64 / CPython 3.11.18.
+# Evidence: source-checks run 46850223528, attempt 2, source revision 8eac014.
 bandit==1.9.4 --hash=sha256:f89ffa663767f5a0585ea075f01020207e966a9c0f2b9ef56a57c7963a3f6f8e
 certifi==2026.10.23 --hash=sha256:e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1
 charset-normalizer==3.5.2 --hash=sha256:d760fe2a4d7c3b226cb9026d6a842868d52a7901bd98420e1baf14e80da85cf5

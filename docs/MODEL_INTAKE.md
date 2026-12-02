@@ -68,7 +68,7 @@ The initial loader check was unfinished. Later static passes have not been integ
 
 Provision reviewed Python/test dependencies and consumer references separately. Synthetic tests need neither candidate weights nor inference libraries. Run only targeted suites such as `python -B -m unittest discover -s tests -p test_loader_validation.py -v`, selecting the tokenizer or Ollama test file for the other suites. Policy tests require a reviewed Conftest/OPA toolchain. Do not broadly discover service-directory diagnostics or ingestion scripts; some contact services or write database data.
 
-For real assessment, acquire and verify the declared package, retain reviewed consumer sources and receipts, establish isolated read-only/network-disabled inspection and resource limits, run the validator with its required CLI arguments, and retain a fresh report. This publication edit step has not installed dependencies or executed tests/scanners. No public CI workflow is enabled.
+For real assessment, acquire and verify the declared package, retain reviewed consumer sources and receipts, establish isolated read-only/network-disabled inspection and resource limits, run the validator with its required CLI arguments, and retain a fresh report. GitHub-hosted source CI is implemented and passed on revision 8eac014; see [CI scope and results](../ci/README.md). That workflow checks source and targeted CI fixtures, not real candidate models, native template interpretation or inference. Its PASS does not resolve the model-intake coverage gaps or grant intake approval.
 
 ## Research context
 

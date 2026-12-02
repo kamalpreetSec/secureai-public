@@ -124,11 +124,11 @@
     "application_assessed": false
   },
   "public_ci": {
-    "status": "prepared_not_executed",
+    "status": "PASS",
     "workflow": ".github/workflows/source-checks.yml",
     "runner": "ubuntu-24.04-arm",
     "python": "3.11",
-    "installation_validated": false,
+    "installation_validated": true,
     "tests": [
       "ci/test_bandit_reporting.py",
       "ci/test_explicit_validation.py"
@@ -141,6 +141,32 @@
     "permissions": {
       "contents": "read"
     },
-    "artifact_retention_days": 7
+    "artifact_retention_days": 7,
+    "observed_python": "3.11.18",
+    "evidence": {
+      "run_url": "https://github.com/kamalpreetSec/secureai-public/actions/runs/46850223528/attempts/2",
+      "source_revision": "8eac014",
+      "recorded_on": "2026-12-02",
+      "pinned_distributions_installed": 13,
+      "pip_check": "PASS",
+      "distinct_targeted_test_cases": 31,
+      "normal_tests": "PASS",
+      "optimized_tests": "PASS",
+      "syntax": "PASS",
+      "bandit": "PASS",
+      "credential_detection": "PASS",
+      "report_upload": "PASS",
+      "scope": "Historical hosted source-check run; later revisions require their own results."
+    },
+    "repository_controls": {
+      "allowed_actions": "selected",
+      "allowlist": "Exact three action commits listed in actions",
+      "sha_pinning_required": true,
+      "github_owned_allowed": false,
+      "verified_allowed": false,
+      "default_workflow_permissions": "read",
+      "can_approve_pull_request_reviews": false,
+      "observed_on": "2026-12-02"
+    }
   }
 }
