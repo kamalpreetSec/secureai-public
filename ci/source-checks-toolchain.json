@@ -154,7 +154,7 @@
       "optimized_tests": "PASS",
       "syntax": "PASS",
       "bandit": "PASS",
-      "secrets": "PASS",
+      "credential_detection": "PASS",
       "report_upload": "PASS",
       "scope": "Historical hosted source-check run; later revisions require their own results."
     },
