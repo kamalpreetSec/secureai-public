@@ -2,13 +2,13 @@
 
 ## Current baseline
 
-This repository begins with a reviewed source snapshot. It has no captured historical build provenance. Initial dependency inputs are not yet transitive locks. No build, deployment or provenance-generation workflow has been executed for this snapshot.
+This repository begins with a reviewed source snapshot. It has no captured historical build provenance. Application dependency inputs are not yet transitive locks; the source-check toolchain has its own validated wheel lock. No build, deployment or provenance-generation workflow has been executed for this snapshot.
 
 ## Source and toolchain controls
 
 Use Git commits as source identities. Review changes through pull requests; protect the release branch using controls supported by the chosen GitHub plan. Version the build instructions and dependency inputs/locks. Pin third-party actions to reviewed full commit SHAs, pin downloaded tool versions and verify their published integrity evidence. Restrict workflow token permissions to each job's needs.
 
-The prepared source-check workflow uses GitHub-hosted Ubuntu ARM64 runners and targeted ci/ tests. It has not been uploaded or executed; larger assurance tests are outside that workflow. Public source/synthetic CI should use fresh GitHub-hosted runners. Trusted OCI builds belong to the separate private pipeline and must consume an approved full public-source commit. Do not execute untrusted contributor code on the private host. Do not register the running application VM as a general-purpose build runner. Untrusted pull-request builds must not receive deployment credentials or attestation signing authority. Avoid privileged pull-request execution patterns. Separate trusted release and signing jobs from untrusted source checks.
+The source-check workflow uses GitHub-hosted Ubuntu ARM64 runners and targeted ci/ tests. [Run 46850223528, attempt 2](https://github.com/kamalpreetSec/secureai-public/actions/runs/46850223528/attempts/2) passed on source revision 8eac014; larger assurance tests are outside that workflow. Public source/synthetic CI should use fresh GitHub-hosted runners. Trusted OCI builds belong to the separate private pipeline and must consume an approved full public-source commit. Do not execute untrusted contributor code on the private host. Do not register the running application VM as a general-purpose build runner. Untrusted pull-request builds must not receive deployment credentials or attestation signing authority. Avoid privileged pull-request execution patterns. Separate trusted release and signing jobs from untrusted source checks.
 
 ## Release sequence
 
@@ -36,6 +36,6 @@ Expected outputs are a versioned release archive, SHA-256 digest, dependency loc
 
 ## Approved source consumption
 
-The proposed public source is `kamalpreetSec/secureai-public`; `kamalpreetSec/secureai` remains private for OCI execution/deployment material. The private workflow should version the public repository URL and reviewed full commit SHA, check out that exact application revision separately, and record both pipeline and application-source identities in evidence. Do not synchronize application files by copying them between repositories or build an unpinned moving branch.
+The source repository is `kamalpreetSec/secureai-public` (currently private pending publication review); `kamalpreetSec/secureai` remains private for OCI execution/deployment material. The private workflow should version the public repository URL and reviewed full commit SHA, check out that exact application revision separately, and record both pipeline and application-source identities in evidence. Do not synchronize application files by copying them between repositories or build an unpinned moving branch.
 
 The source-pin file, dual-checkout workflow and repository migration are not yet implemented. Existing private application history remains historical until migration is reviewed. Sanitized public profiles have new identities; old reports remain bound to original private profiles.

@@ -42,7 +42,7 @@ The assurance implementation verifies declared artifact inventories and identiti
 
 Scoped static checks and their synthetic functional tests have passed. Native template interpretation, complete evidence integration and candidate-linked runtime evaluation remain unfinished. The reviewed Ollama ARM64 container image currently fails its vulnerability assessment; it has not been executed. See [model intake checkpoints](docs/MODEL_INTAKE.md) for scope and results.
 
-`ci/source_checks.py` implements tracked-source checks. The prepared `.github/workflows/source-checks.yml` uses GitHub-hosted ARM64 runners for source checks and targeted CI tests; it has not yet been uploaded or executed. No OCI self-hosted workflow is included. Historical private passes describe their original source/configuration; fresh preparation-copy checks have their own manifests and scope. Committing source does not grant model admission or release approval.
+`ci/source_checks.py` implements tracked-source checks. `.github/workflows/source-checks.yml` runs source checks and targeted CI tests on GitHub-hosted ARM64 runners. [The verified run on revision 8eac014](https://github.com/kamalpreetSec/secureai-public/actions/runs/46850223528/attempts/2) passed on 2 December 2026. No OCI self-hosted workflow is included. Historical private passes describe their original source/configuration; fresh preparation-copy checks have their own manifests and scope. Committing source does not grant model admission or release approval.
 
 ## Development and deployment
 
@@ -54,7 +54,7 @@ Secrets, model weights, virtual environments, generated embeddings, operational 
 
 ## Source and pipeline separation
 
-The proposed public repository `kamalpreetSec/secureai-public` is intended as the source of truth for application code, validators, policies and synthetic tests. The existing private `kamalpreetSec/secureai` repository is intended for OCI workflows/deployment configuration and an approved full public-source commit reference. Repository creation and private pipeline migration are not implemented yet. Do not independently maintain application files in both repositories.
+This repository, `kamalpreetSec/secureai-public`, is the source of truth for application code, validators, policies and synthetic tests. The existing private `kamalpreetSec/secureai` repository is intended for OCI workflows/deployment configuration and an approved full public-source commit reference. The source repository has been created and remains private pending publication review. Private pipeline migration is not implemented yet. Do not independently maintain application files in both repositories.
 
 Public runtime profiles remain DRAFT and use the sanitized `application-reference` label. The tokenizer profile is rebound to the sanitized loader file. Historical private reports retain their original bindings and do not certify edited public profiles. Model files, consumer-source snapshots and private reports are not included.
 
