@@ -54,7 +54,7 @@ Secrets, model weights, virtual environments, generated embeddings, operational 
 
 ## Source and pipeline separation
 
-This repository, `kamalpreetSec/secureai-public`, is the source of truth for application code, validators, policies and synthetic tests. The existing private `kamalpreetSec/secureai` repository is intended for OCI workflows/deployment configuration and an approved full public-source commit reference. The source repository has been created and remains private pending publication review. Private pipeline migration is not implemented yet. Do not independently maintain application files in both repositories.
+This repository, `kamalpreetSec/secureai-public`, is the source of truth for application code, validators, policies and synthetic tests. The existing private `kamalpreetSec/secureai` repository is intended for OCI workflows/deployment configuration and an approved full public-source commit reference. The source repository is public. The private OCI source-check workflow checks out a reviewed full application commit separately from its pipeline instructions; that integration passed on 3 December 2026 against source revision c183f0a. Private pipeline evidence remains private. Release builds, model runtime evaluation and attestations are separate unfinished stages. Do not independently maintain application files in both repositories.
 
 Public runtime profiles remain DRAFT and use the sanitized `application-reference` label. The tokenizer profile is rebound to the sanitized loader file. Historical private reports retain their original bindings and do not certify edited public profiles. Model files, consumer-source snapshots and private reports are not included.
 

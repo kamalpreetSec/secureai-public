@@ -4,7 +4,7 @@
 
 `ci/source_checks.py` implements AST syntax checking, Bandit analysis and detect-secrets collection over Git-tracked source. It requires a clean Git checkout matching `GITHUB_SHA` and CI identity variables. An exported directory without Git metadata is not valid input for the complete source gate.
 
-`.github/workflows/source-checks.yml` runs GitHub-hosted source checks and targeted CI tests. Hosted installation, execution and report upload passed for revision 8eac014 on 2 December 2026. It contains no OCI self-hosted workflow. OCI execution is to remain in a private pipeline that checks out an approved full public-source commit. Do not run untrusted contributor code on that private host. Ephemeral runner registration does not wipe a persistent VM.
+`.github/workflows/source-checks.yml` runs GitHub-hosted source checks and targeted CI tests. Hosted installation, execution and report upload passed for revision 8eac014 on 2 December 2026. It contains no OCI self-hosted workflow. OCI execution remains in a private pipeline that checks out an approved full public-source commit. The first real dual-checkout source-check run passed on 3 December 2026. Do not run untrusted contributor code on that private host. Ephemeral runner registration does not wipe a persistent VM.
 
 ## Tooling and policy
 
@@ -24,7 +24,7 @@ Tracked-file hashes identify the bytes assessed, not an independent per-file app
 
 `ci/test_bandit_reporting.py` covers dynamic finding metadata and sanitized reporting. `ci/test_explicit_validation.py` uses mocked service dependencies and blocked real networking; run it normally and with Python `-O`. `tests/` contains synthetic assurance fixtures. Avoid broad discovery of service-directory diagnostic/ingestion scripts, which can contact services or modify database data.
 
-The hosted run described below is fresh source-check evidence for revision 8eac014. Earlier preparation-copy tests retain their own scope and manifests. Private dual-checkout implementation remains pending.
+The hosted run described below is fresh source-check evidence for revision 8eac014. Earlier preparation-copy tests retain their own scope and manifests. The private dual-checkout source-check integration has since passed on approved source revision c183f0a; see the OCI scope below.
 
 - [Bandit](https://bandit.readthedocs.io/)
 - [detect-secrets](https://github.com/Yelp/detect-secrets)
@@ -44,4 +44,10 @@ Checkout credentials are not persisted. All three actions use full commit SHAs. 
 
 Repository Actions settings were read back after applying an allowlist containing the exact three action commits declared in the toolchain manifest. Full SHA pinning is required; broad allowances for GitHub-owned actions and verified creators are disabled. Default token permissions are read-only and workflows cannot approve PR reviews. The successful second attempt exercised the workflow under those restrictions. These settings restrict action references, not arbitrary shell commands.
 
-The repository remains private pending publication review. Branch protection/rulesets are unavailable for this private repository under the current plan; public fork-contributor approval configuration also remains pending. No enforced main protection or completed publication is claimed.
+The repository became public on 3 December 2026. Main requires a pull request and a passing source-checks result from GitHub Actions, with strict up-to-date checking and administrator enforcement. Force pushes and main deletion are blocked. No second-person review is required for the sole maintainer. All external fork-contributor workflows require approval. These are observed settings, which administrators can subsequently change.
+
+## OCI source-check integration
+
+The separate private pipeline completed its first real dual-checkout run on 3 December 2026, using approved application revision c183f0a. It verified the private pipeline commit independently from the application commit, installed the application tool lock on Oracle Linux ARM64/Python 3.11.13, and passed 24 private identity-driver tests plus 31 application CI-helper tests, each normally and under -O. Syntax, Bandit and detect-secrets passed with the same scoped outcomes above. Private reports record both full commit identities; private runner locations and detailed evidence are not distributed here.
+
+The ephemeral runner completed one job and unregistered. Re-registration is required for a later OCI job and does not erase the persistent host. This proves source-check integration for the recorded source revision, not a release build, application dependency vulnerability gate, model runtime evaluation, deployment or attestation. The private source pin is unchanged by documentation-only PRs; later application revisions require a separately reviewed pin update.
